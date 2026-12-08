@@ -1,5 +1,7 @@
 # Assist Speaker ID Router
-
+<p align="center">
+  <img src="icon.png" alt="Assist Speaker ID Router" width="160">
+</p>
 **Route Home Assistant Assist conversations and text-to-speech voices according to the person speaking.**
 
 Assist Speaker ID Router is a companion custom integration for [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id). It uses the speaker identity detected by Assist Speaker ID to select the appropriate Home Assistant conversation agent and, optionally, the TTS engine and voice.
