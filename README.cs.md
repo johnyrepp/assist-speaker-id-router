@@ -24,19 +24,21 @@ Assist Speaker ID Router je vlastní integrace pro Home Assistant, která doplň
 - Home Assistant s podporou vlastních integrací.
 - Nainstalovaný a funkční [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id) s registrovanými mluvčími.
 - Alespoň jeden nakonfigurovaný konverzační asistent a jeden TTS engine odlišný od Speaker ID Routeru.
-- Pro instalaci se doporučuje HACS, není však povinný.
+- Doporučený způsob instalace je integrovaný [Home Assistant Marketplace](https://www.home-assistant.io/integrations/marketplace/) (Home Assistant 2026.11 nebo novější). Podporována je i ruční instalace.
 
 [HA MCP Assist](https://github.com/Moballo-LLC/ha-mcp-assist) je volitelný. Jeho konverzační profily lze využívat jako cíle směrování stejně jako jiné kompatibilní konverzační asistenty Home Assistantu.
 
 ## Instalace
 
-### Varianta A — HACS (doporučeno)
+### Varianta A — Marketplace (doporučeno)
 
-1. Otevřete HACS a v nabídce se třemi tečkami vyberte **Custom repositories (Vlastní repozitáře)**.
-2. Zadejte `https://github.com/johnyrepp/assist-speaker-id-router` a vyberte kategorii **Integration (Integrace)**.
-3. Přidejte repozitář, otevřete **Assist Speaker ID Router** v HACS a stáhněte integraci.
-4. Restartujte Home Assistant.
-5. Pokračujte podle kapitoly [Prvotní nastavení](#prvotní-nastavení).
+1. V Home Assistantu otevřete **Nastavení → Marketplace**.
+2. Vyberte **Add from link (Přidat z odkazu)** a zadejte `https://github.com/johnyrepp/assist-speaker-id-router`.
+3. Pokud se zobrazí výzva, připojte účet GitHub. Zvolte **Add (Přidat)**; pokud je nutné vybrat typ obsahu, zvolte **Integration (Integrace)**.
+4. V Marketplace otevřete **Assist Speaker ID Router**, zvolte **Install (Instalovat)** a potvrďte vybranou verzi.
+5. Pokud vás k tomu Home Assistant vyzve, restartujte jej. Pokud se nastavení neotevře automaticky, pokračujte podle kapitoly [Prvotní nastavení](#prvotní-nastavení).
+
+Od verze Home Assistant 2026.11 je Marketplace součástí systému a HACS se samostatně neinstaluje. Ve starších verzích lze repozitář přidat v HACS přes **Custom repositories → Integration**. Kompatibilita se staršími verzemi Home Assistantu není garantována.
 
 ### Varianta B — Ruční instalace
 
@@ -46,7 +48,7 @@ Assist Speaker ID Router je vlastní integrace pro Home Assistant, která doplň
 4. Restartujte Home Assistant.
 5. Pokračujte podle kapitoly [Prvotní nastavení](#prvotní-nastavení).
 
-Nekombinujte instalaci stejné integrace přes HACS s ručním kopírováním souborů; používejte jeden způsob instalace.
+Používejte buď Marketplace (HACS ve starších verzích), nebo ruční instalaci, aby nedocházelo k přepisování stejných souborů.
 
 ## Prvotní nastavení
 
@@ -129,7 +131,9 @@ Assist Speaker ID rozpozná mluvčího, router vybere profil a předá požadave
 
 ## Aktualizace
 
-- **HACS:** stáhněte požadovanou dostupnou verzi prostřednictvím HACS a restartujte Home Assistant.
+- **Marketplace:** otevřete **Nastavení → Aktualizace**, nainstalujte dostupnou aktualizaci integrace a restartujte Home Assistant.
+- Pro příjem testovacích vydání povolte entitu **Pre-release** na stránce zařízení daného repozitáře v **Nastavení → Zařízení a služby → Marketplace** a zapněte její přepínač. Na stránce repozitáře lze také zvolit **Install another version (Instalovat jinou verzi)**. Pokud se potřebujete vrátit po aktualizaci ke starší verzi, obnovte zálohu.
+- **Starší Home Assistant s HACS:** použijte aktualizace v HACS a následně restartujte systém.
 - **Ručně:** zazálohujte instalaci, nahraďte složku integrace novou verzí a restartujte Home Assistant.
 
 Běžná aktualizace nevyžaduje odstranění integrace ani opětovné vytvoření profilů. Verze 0.2.11 zachovává formát ukládání profilů z 0.2.10. Po aktualizaci ověřte výchozí profil, režim satelitů a směrování skutečným hlasovým příkazem.

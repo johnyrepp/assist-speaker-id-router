@@ -24,19 +24,21 @@ Assist Speaker ID Router is a custom integration for Home Assistant that complem
 - Home Assistant with support for custom integrations.
 - [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id) installed, configured and working, with the desired speakers enrolled.
 - At least one configured conversation agent and one TTS engine other than Speaker ID Router.
-- HACS is recommended for installation but is not required.
+- The built-in [Home Assistant Marketplace](https://www.home-assistant.io/integrations/marketplace/) (Home Assistant 2026.11 or later) is recommended. Manual installation is also supported.
 
 [HA MCP Assist](https://github.com/Moballo-LLC/ha-mcp-assist) is optional. Its conversation profiles can be used as routing targets, just like other compatible Home Assistant conversation agents.
 
 ## Installation
 
-### Option A — HACS (recommended)
+### Option A — Marketplace (recommended)
 
-1. Open HACS and select **Custom repositories** from the three-dot menu.
-2. Enter `https://github.com/johnyrepp/assist-speaker-id-router` and select **Integration** as the category.
-3. Add the repository, open **Assist Speaker ID Router** in HACS and download the integration.
-4. Restart Home Assistant.
-5. Continue with [Initial setup](#initial-setup).
+1. Open **Settings → Marketplace** in Home Assistant.
+2. Select **Add from link** and enter `https://github.com/johnyrepp/assist-speaker-id-router`.
+3. Connect your GitHub account if prompted. Select **Add**; if a content type is requested, choose **Integration**.
+4. Open **Assist Speaker ID Router** in the Marketplace and select **Install**. Confirm the selected version.
+5. Restart Home Assistant if requested. If setup does not open automatically, continue with [Initial setup](#initial-setup).
+
+Home Assistant 2026.11 and later include Marketplace; no separate HACS installation is needed. Earlier versions use HACS, where the repository can be added under **Custom repositories → Integration**. Compatibility with earlier Home Assistant versions is not guaranteed.
 
 ### Option B — Manual installation
 
@@ -46,7 +48,7 @@ Assist Speaker ID Router is a custom integration for Home Assistant that complem
 4. Restart Home Assistant.
 5. Continue with [Initial setup](#initial-setup).
 
-Do not install the same integration through HACS and manual file copying at the same time; use one installation method consistently.
+Use either Marketplace (HACS on older versions) or manual installation consistently to avoid overwriting the same files.
 
 ## Initial setup
 
@@ -129,7 +131,9 @@ Assist Speaker ID identifies the speaker; the router selects the profile and for
 
 ## Updating
 
-- **HACS:** download the desired available version through HACS, then restart Home Assistant.
+- **Marketplace:** open **Settings → Updates** and install the available integration update. Restart Home Assistant afterwards.
+- To receive pre-releases, enable the repository's **Pre-release** entity on its device page under **Settings → Devices & services → Marketplace**, then turn on the switch. On the repository page, **Install another version** allows choosing an available version. Restore a backup if you need to roll back an update.
+- **Older Home Assistant with HACS:** use the HACS update interface, then restart.
 - **Manual:** back up your installation, replace the integration folder with the new version and restart Home Assistant.
 
 An ordinary update does not require deleting the integration or recreating profiles. Version 0.2.11 preserves the profile storage format used by 0.2.10. After updating, check the default profile, satellite mode and routing with a real voice request.
