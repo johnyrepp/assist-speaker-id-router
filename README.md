@@ -4,228 +4,159 @@
   <img src="icon.png" alt="Assist Speaker ID Router" width="160">
 </p>
 
-**Route Home Assistant Assist conversations and text-to-speech voices according to the person speaking.**
-
-Assist Speaker ID Router is a companion custom integration for [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id). It uses the speaker identity detected by Assist Speaker ID to select the appropriate Home Assistant conversation agent and, optionally, the TTS engine and voice.
-
-It extends the original speaker-recognition integration. It does **not** replace it.
-
 [English](README.md) | [Česky](README.cs.md)
+
+**Automatically select a Home Assistant Assist conversation agent, TTS engine and voice based on who is speaking.**
+
+Assist Speaker ID Router is a custom integration for Home Assistant that complements [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id). It uses the speaker identity from the current voice request to route the conversation to a configured agent and the response to the appropriate speech synthesis provider. It does not replace speaker recognition or the conversation agent itself.
 
 ## Features
 
-- Selects a conversation agent based on the identified speaker.
-- Allows a separate TTS engine and voice to be configured for each speaker profile.
-- Uses a configurable default profile when the speaker is unknown or has no matching profile.
-- Supports shared profile configuration across all voice satellites or separate configuration for individual satellites.
-- Automatically retrieves enrolled speakers through the `speaker_id.list_speakers` service when available.
-- Provides manual Speaker ID entry if automatic speaker discovery is unavailable.
-- Allows multiple conversation agents to be used without changing their individual configuration.
-
-The selected conversation agent remains responsible for its own AI provider, model, system prompt, tools and conversation configuration. The Router selects the configured agent; it does not replace the agent's internal settings.
-
-## How it works
-
-The integrations have separate responsibilities:
-
-1. **Assist Speaker ID** identifies the person speaking and makes the speaker information available to the current Assist pipeline request.
-2. **Assist Speaker ID Router** uses that identity to select the configured conversation agent and TTS settings.
-3. **The selected conversation agent** processes the request and generates the response.
-4. **The Router's TTS component** selects the configured speech engine and voice for the response.
-
-## Required Home Assistant voice pipeline configuration
-
-For speaker-based conversation and TTS routing, configure the Home Assistant voice pipeline as follows:
-
-1. **Speech-to-text:** select **Speech to text with speaker**, provided by Assist Speaker ID.
-2. **Conversation agent:** select **Assist Speaker ID Router**.
-3. **Text-to-speech:** select **Assist Speaker ID Router** as well, if you want the Router to select the TTS engine and voice according to the speaker profile.
-
-> **Important:** Selecting Assist Speaker ID Router only as the conversation agent is not sufficient for speaker-based TTS routing. The Router must also be selected as the pipeline's TTS engine. If another TTS integration is selected directly, that integration handles speech output instead.
-
-## Configuration
-
-After installing the integration:
-
-1. Open **Settings → Devices & services**.
-2. Select **Add integration**.
-3. Search for **Assist Speaker ID Router**.
-4. Complete the configuration flow by setting the required default conversation agent and TTS engine.
-5. Choose whether profiles should be shared across all satellites or configured separately for individual satellites.
-6. Open **Configure → Shared voice profiles** to manage profiles.
-7. Enable and configure the speaker profiles you need.
-8. For each active profile, select the speaker identity, conversation agent, TTS engine and TTS voice.
-9. Save the configuration.
-10. Select Assist Speaker ID Router in the Home Assistant voice pipeline as described above.
-
-### Recommended default profile
-
-The default profile is used whenever the speaker is unknown or no configured profile matches the detected speaker.
-
-Configure all three settings deliberately:
-
-- **Conversation agent:** the assistant that should answer when the speaker cannot be identified or has no dedicated profile.
-- **TTS engine:** the speech service to use for the default profile.
-- **TTS voice:** the voice to use with that engine.
-
-The default profile cannot be disabled and must point to a valid conversation agent and a working TTS configuration. This ensures predictable behavior when speaker recognition cannot identify a person.
-
-### Configuring the default assistant profile
-
-The following screenshots show the default assistant profile configuration:
-
-<p align="center">
-  <img src="docs/images/default_assist.png"
-       alt="Default assistant profile configuration"
-       width="800">
-</p>
-
-<p align="center">
-  <img src="docs/images/default_assist1.png"
-       alt="Default assistant profile configuration – additional settings"
-       width="800">
-</p>
-
-> **Configuration note:** All fields of a profile are edited together and saved once. The screenshots above show the older editor. Choose a voice labelled with the selected engine, or enter its exact ID manually. Disabled profiles can be edited and re-enabled; satellite overrides can be reset to the shared profile.
-
-### Speaker profiles
-
-Each active profile connects a speaker identity with:
-
-- a conversation agent;
-- a TTS engine;
-- a TTS voice.
-
-The configured Speaker ID must match the identity reported by Assist Speaker ID. The display name is only a human-readable label.
-
-### Shared and satellite-specific configuration
-
-The integration supports two configuration modes:
-
-- **Shared profiles:** the same speaker-to-agent and TTS assignments are used by all voice satellites.
-- **Satellite-specific profiles:** each satellite can have its own profile assignments.
-
-Use satellite-specific configuration when different rooms or devices should use different assistants, voices or speaker mappings.
-
-## Recommended companion integration: HA MCP Assist
-
-Assist Speaker ID Router works with compatible Home Assistant conversation agents. **HA MCP Assist is optional**, but it is a useful companion for building more capable AI voice assistants.
-
-[HA MCP Assist](https://github.com/Moballo-LLC/ha-mcp-assist) is a separate Home Assistant conversation integration that exposes Home Assistant capabilities to AI models through the **Model Context Protocol (MCP)**.
-
-Instead of sending every exposed entity and state to the AI model in every prompt, MCP Assist allows the model to discover relevant areas, devices and entities when needed. This helps keep prompts smaller and makes larger Home Assistant installations easier to work with.
-
-Depending on the enabled tools and configuration, HA MCP Assist can:
-
-- discover areas, devices and exposed entities;
-- retrieve current entity states and details;
-- control exposed Home Assistant entities;
-- run scripts and automations;
-- access Recorder history;
-- retrieve calendar and weather information;
-- use optional tools such as web search, URL reading and unit conversion;
-- work with Music Assistant;
-- use multiple conversation profiles with different provider and model settings;
-- use optional memory tools for user-approved notes and information.
-
-It supports a range of local and cloud model providers. The actual capabilities depend on the selected model and enabled MCP tool families. Models with reliable tool/function-calling support are recommended.
-
-### Why use both integrations?
-
-They complement each other:
-
-- **Assist Speaker ID** answers: *Who is speaking?*
-- **Assist Speaker ID Router** answers: *Which assistant and voice should handle this person?*
-- **HA MCP Assist** provides the AI conversation profiles and tools for interacting with Home Assistant.
-
-For example, different household members can be routed to different HA MCP Assist profiles. Each profile can have its own provider, model and prompt configuration.
-
-HA MCP Assist is not required by Assist Speaker ID Router. You can use other compatible Home Assistant conversation agents instead.
-
-## Tested configuration
-
-The following combination was used for the project's testing:
-
-| Component                | Tested version |
-| ------------------------ | -------------: |
-| Home Assistant Core      |    `2026.12.0` |
-| Assist Speaker ID        |        `0.4.0` |
-| HA MCP Assist            |       `1.22.0` |
-| Assist Speaker ID Router |       `0.2.10` |
-
-This table documents the versions used during testing. It does not imply that every combination of older or newer versions has been tested. Compatibility may change as Home Assistant and the companion integrations evolve.
+- Individual conversation agents, TTS engines and voices for different speakers.
+- A required default profile for unknown or unconfigured speakers.
+- Up to five speaker profiles in addition to the default profile, shared across satellites or customized for individual satellites.
+- Automatic discovery of enrolled speakers through `speaker_id.list_speakers`, with manual ID entry as a fallback.
+- Voice selection across available TTS engines, with validation of the selected engine and voice.
+- Create, edit and enable a profile in a single form; disable profiles or restore shared satellite settings without removing the integration.
 
 ## Requirements
 
-- Home Assistant with support for custom integrations and config flows.
-- [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id), installed and configured, for speaker recognition.
-- At least one compatible Home Assistant conversation agent.
-- A configured TTS integration if speaker-specific speech output is required.
+- Home Assistant with support for custom integrations.
+- [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id) installed, configured and working, with the desired speakers enrolled.
+- At least one configured conversation agent and one TTS engine other than Speaker ID Router.
+- HACS is recommended for installation but is not required.
 
-HA MCP Assist is optional.
+[HA MCP Assist](https://github.com/Moballo-LLC/ha-mcp-assist) is optional. Its conversation profiles can be used as routing targets, just like other compatible Home Assistant conversation agents.
 
-## Installation via HACS
+## Installation
 
-1. Open HACS.
-2. Open the HACS menu and select **Custom repositories**.
-3. Add this repository:
+### Option A — HACS (recommended)
 
-   `https://github.com/johnyrepp/assist-speaker-id-router`
+1. Open HACS and select **Custom repositories** from the three-dot menu.
+2. Enter `https://github.com/johnyrepp/assist-speaker-id-router` and select **Integration** as the category.
+3. Add the repository, open **Assist Speaker ID Router** in HACS and download the integration.
+4. Restart Home Assistant.
+5. Continue with [Initial setup](#initial-setup).
 
-4. Select **Integration** as the category.
-5. Add the repository.
-6. Find **Assist Speaker ID Router** and install it.
-7. Restart Home Assistant.
-8. Go to **Settings → Devices & services → Add integration**.
-9. Search for **Assist Speaker ID Router** and complete the setup.
+### Option B — Manual installation
+
+1. Download the source ZIP of the desired version from [Releases](https://github.com/johnyrepp/assist-speaker-id-router/releases). To test the development version, use **Code → Download ZIP** in the repository instead.
+2. Extract the archive and copy its `custom_components/speaker_id_router` folder into your Home Assistant configuration directory's `custom_components` folder.
+3. Verify that the manifest is located at `/config/custom_components/speaker_id_router/manifest.json`, with no additional nested repository directory.
+4. Restart Home Assistant.
+5. Continue with [Initial setup](#initial-setup).
+
+Do not install the same integration through HACS and manual file copying at the same time; use one installation method consistently.
+
+## Initial setup
+
+1. Open **Settings → Devices & services → Add integration**.
+2. Search for **Assist Speaker ID Router**.
+3. Configure the required **Default** profile:
+   - **Profile name:** a descriptive name (optional).
+   - **Conversation agent:** the actual assistant to use as the fallback.
+   - **TTS engine:** the actual speech synthesis provider.
+   - **TTS voice:** select a voice belonging to that engine, or use its default voice.
+4. Submit the form to create the integration.
+
+> **Important:** The default profile must have a conversation agent and a TTS engine. Never select Speaker ID Router itself as a target inside a profile. The default profile cannot be disabled.
+
+The integration starts in shared-profile mode. If an existing installation is missing its default agent or TTS engine, opening **Configure** takes you directly to the default-profile editor.
+
+## Managing profiles
+
+Open **Settings → Devices & services → Assist Speaker ID Router → Configure**.
+
+### Add a speaker profile
+
+1. Select **Shared voice profiles → Add profile**.
+2. Select the enrolled speaker or enter the exact Speaker ID manually.
+3. Enter a profile name, select the conversation agent and TTS engine, and choose a matching voice.
+4. Save the profile. All fields are configured together.
+
+The display name is only a label; matching uses the actual Speaker ID. The same Speaker ID cannot be assigned to multiple active profiles within the same profile set. If an agent or TTS engine is not specified for a speaker profile, the router can use the default profile's corresponding setting.
+
+| Field | Purpose |
+| --- | --- |
+| Speaker ID | Identity reported by Assist Speaker ID. |
+| Profile name | Human-readable label. |
+| Conversation agent | Assistant that handles the request. |
+| TTS engine | Speech synthesis provider. |
+| TTS voice | Voice of the selected provider. |
+| Manual Speaker ID (optional) | Exact speaker ID; overrides the speaker dropdown when filled in. |
+| Manual TTS voice ID (optional) | Exact provider-specific voice ID; overrides the voice dropdown when filled in. |
+
+Leave manual fields empty when the desired values are available in the dropdowns. Voices are labelled with their corresponding engine. Available voices depend on the provider and its supported languages; a provider that does not support a custom voice option may ignore the configured voice.
+
+### Edit or disable a profile
+
+Choose **Shared voice profiles → Edit or disable a profile**, select the profile, then choose **Edit / enable profile** or **Disable profile**. Disabling keeps its saved settings and requires confirmation. A disabled profile can be re-enabled by editing it; if all slots are occupied, adding a new profile may reuse a disabled slot.
+
+### Shared or per-satellite profiles
+
+In **Configure → Satellite mode**, choose one of the following:
+
+- **Shared profiles for all satellites:** all voice satellites use the shared profiles.
+- **Separate profiles for each satellite:** shared profiles are the baseline, and individual satellites can override them.
+
+In per-satellite mode, open **Per-satellite voice profiles**, select the satellite and manage its profiles. Choose **Restore shared profile** on a local override to remove that override without changing the shared settings. Unmodified satellites continue using the shared profiles.
+
+## Configure Home Assistant Assist
+
+Open **Settings → Voice assistants**, edit the assistant used by your voice satellite and set:
+
+| Pipeline component | Selection |
+| --- | --- |
+| Speech-to-text (STT) | **Speech to text with speaker** (provided by Assist Speaker ID) |
+| Conversation agent | **Speaker ID Router** |
+| Text-to-speech (TTS) | **Speaker ID Router** |
+
+The integration is listed as **Assist Speaker ID Router**, while its conversation and TTS entities are named **Speaker ID Router**.
+
+> To route both conversations and voices, select the router as both conversation agent and TTS engine. Selecting another TTS engine directly in the pipeline bypasses speaker-specific TTS routing.
+
+Ensure the configured voice assistant is assigned to the satellite you are testing.
+
+### Example
+
+| Recognized speaker | Conversation agent | TTS voice |
+| --- | --- | --- |
+| Speaker A | Assistant A | Voice A |
+| Speaker B | Assistant B | Voice B |
+| Unknown speaker | Default assistant | Default voice |
+
+Assist Speaker ID identifies the speaker; the router selects the profile and forwards the request to the selected conversation agent. Its TTS component then uses the corresponding engine and voice. The selected agent retains its own model, provider, prompts and tools.
+
+## Updating
+
+- **HACS:** download the desired available version through HACS, then restart Home Assistant.
+- **Manual:** back up your installation, replace the integration folder with the new version and restart Home Assistant.
+
+An ordinary update does not require deleting the integration or recreating profiles. Version 0.2.11 preserves the profile storage format used by 0.2.10. After updating, check the default profile, satellite mode and routing with a real voice request.
 
 ## Troubleshooting
 
-### Speakers are missing from the profile selector
+| Symptom | What to check |
+| --- | --- |
+| Speaker is missing from the selector | Confirm enrollment and availability of `speaker_id.list_speakers`; use the exact manual Speaker ID if needed. |
+| Default assistant is always used | Verify the pipeline's STT and conversation agent, exact Speaker ID, active profile and any satellite override. |
+| Assistant or TTS engine is not configured | Open Configure and complete the default profile; verify the selected target integrations are available. |
+| Agent changes but voice does not | Select Speaker ID Router as pipeline TTS, check the profile's engine and matching voice, and ensure the provider supports custom voice selection. |
+| A satellite uses an unexpected profile | Check the assigned voice assistant, satellite mode and local overrides. Restore shared settings if appropriate. |
 
-- Make sure Assist Speaker ID is installed and working.
-- Check whether the `speaker_id.list_speakers` service is available.
-- If automatic discovery is unavailable, enter the Speaker ID manually.
+For additional diagnostics, enable debug logging for Assist Speaker ID Router, reproduce the problem and inspect the Home Assistant Core log for `SID-DIAG` or `speaker_id_router`. Disable debug logging afterwards.
 
-### The conversation agent changes, but the TTS voice does not
+## Compatibility and security
 
-- Make sure Assist Speaker ID Router is selected as the pipeline's TTS engine as well as its conversation agent.
-- Check that the profile has a TTS engine and voice selected.
-- Make sure the selected TTS integration is installed and configured.
+The project has been tested with Home Assistant Core 2026.12.0, Assist Speaker ID 0.4.0 and optional HA MCP Assist 1.22.0. Live testing covered router 0.2.10 and the 0.2.11 beta; the final 0.2.11 changes also include offline regression checks. This is a tested configuration, not a minimum-version guarantee.
 
-### An unknown speaker gets the wrong assistant or voice
+Speaker recognition is not a security or authentication mechanism. Configure appropriate access restrictions for the target agents and expose only the entities they need. The handling of voice data and AI requests depends on Assist Speaker ID and the selected providers.
 
-- Check the default profile.
-- Verify its conversation agent, TTS engine and voice.
-- Make sure each configured Speaker ID matches the identity reported by Assist Speaker ID.
+## Related projects and support
 
-### A satellite uses an unexpected profile
+- [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id) — speaker recognition.
+- [HA MCP Assist](https://github.com/Moballo-LLC/ha-mcp-assist) — optional MCP-powered conversation agent with configurable AI profiles and tools.
 
-- Check whether shared or satellite-specific configuration is selected.
-- In satellite-specific mode, review the profile assignments for the satellite handling the request.
+This is an independent companion project, not an official part of Home Assistant or the projects above.
 
-### A profile keeps using the default assistant
-
-- Check the exact Speaker ID, not only the profile display name.
-- In satellite mode, check whether a local profile is disabled or overrides the shared profile.
-- Use **Restore shared profile** to remove only that satellite override.
-- Version 0.2.11 preserves the routing behavior and storage format of 0.2.10. Existing configurations missing a default agent or TTS engine open the default-profile editor first. Run `python check_router_regression.py` for offline regression checks.
-
-## Privacy and security
-
-Speaker recognition and AI processing may involve voice data, Home Assistant entity states and external AI providers.
-
-Only expose the Home Assistant entities that the assistant should be allowed to access. Review the privacy and security documentation of Assist Speaker ID, HA MCP Assist and your chosen AI provider.
-
-Never include API keys, access tokens or other private credentials in screenshots, logs or issue reports.
-
-## Related projects
-
-- [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id) — local speaker recognition for Home Assistant Assist.
-- [HA MCP Assist](https://github.com/Moballo-LLC/ha-mcp-assist) — optional MCP-powered Home Assistant conversation agent.
-
-Assist Speaker ID Router is an independent companion project. It is not an official part of either project.
-
-## Support
-
-For bug reports and feature requests, please open an issue in the [Assist Speaker ID Router repository](https://github.com/johnyrepp/assist-speaker-id-router/issues).
+Report bugs or request features via [GitHub Issues](https://github.com/johnyrepp/assist-speaker-id-router/issues). Include the relevant versions, expected and actual behavior, and sanitized logs where appropriate. Never share access tokens, API keys or other credentials.
