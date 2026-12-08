@@ -292,8 +292,14 @@ class SpeakerIDRouterOptionsFlow(config_entries.OptionsFlowWithReload):
             profiles = dict(profiles)
             profiles[key] = profile
             if self._profile_scope == "satellite":
+                # Store only this satellite's overrides. Never copy inherited
+                # shared profiles into the satellite override map.
                 overrides = dict(options.get(CONF_SATELLITE_OVERRIDES, {}))
-                overrides[self._selected_satellite] = profiles
+                satellite_profiles = dict(
+                    overrides.get(self._selected_satellite, {})
+                )
+                satellite_profiles[key] = profile
+                overrides[self._selected_satellite] = satellite_profiles
                 options[CONF_SATELLITE_OVERRIDES] = overrides
             else:
                 options[CONF_PROFILES] = profiles
@@ -318,10 +324,14 @@ class SpeakerIDRouterOptionsFlow(config_entries.OptionsFlowWithReload):
                     errors={"confirm": "confirmation_required"},
                 )
             if self._profile_scope == "satellite":
-                # Disable the inherited profile rather than removing its override.
-                profiles[key] = {"enabled": False}
+                # Disable only this profile for this satellite. Keep all other
+                # satellite overrides intact and leave shared profiles untouched.
                 overrides = dict(options.get(CONF_SATELLITE_OVERRIDES, {}))
-                overrides[self._selected_satellite] = profiles
+                satellite_profiles = dict(
+                    overrides.get(self._selected_satellite, {})
+                )
+                satellite_profiles[key] = {"enabled": False}
+                overrides[self._selected_satellite] = satellite_profiles
                 options[CONF_SATELLITE_OVERRIDES] = overrides
             else:
                 profiles.pop(key, None)
