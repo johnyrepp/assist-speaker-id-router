@@ -3,8 +3,27 @@
     "step": {
       "user": {
         "title": "Assist Speaker ID Router",
-        "description": "Routes conversation agents and TTS voices based on Assist Speaker ID. Configure profiles in the integration options."
+        "description": "Configure the required default profile first. Add other profiles in the integration options.",
+        "data": {
+          "name": "Profile name",
+          "agent": "Conversation agent",
+          "tts_engine": "TTS engine",
+          "tts_voice_choice": "TTS voice (voices show their engine)",
+          "tts_voice_manual": "Manual TTS voice ID (optional)"
+        },
+        "data_description": {
+          "tts_voice_manual": "Use only if the voice is not listed. Overrides the dropdown."
+        }
       }
+    },
+    "error": {
+      "agent_required": "Select a conversation agent.",
+      "engine_required": "Select a TTS engine.",
+      "router_not_allowed": "The router cannot route to itself.",
+      "voice_engine_mismatch": "Select a voice belonging to the selected TTS engine."
+    },
+    "abort": {
+      "already_configured": "Integration already configured."
     }
   },
   "options": {
@@ -19,102 +38,91 @@
       },
       "mode": {
         "title": "Satellite assignment mode",
-        "description": "Choose whether all satellites share the same profiles or each satellite has its own profile set.",
+        "description": "Choose whether all satellites share profiles or each satellite has its own set.",
         "data": {
           "mode": "Profile assignment mode"
         }
       },
-      "global_profiles": {
-        "title": "Shared voice profiles",
-        "description": "Configure up to five speakers and a default profile. For every enabled profile, set the conversation agent, TTS engine and TTS voice together on this screen.",
+      "profile_overview": {
+        "title": "Voice profiles",
+        "description": "Add a profile or select an existing one, including disabled profiles. Satellite overrides can be reset to shared profiles.",
+        "menu_options": {
+          "select_profile": "Edit or disable a profile",
+          "add_profile": "Add profile"
+        }
+      },
+      "select_profile": {
+        "title": "Select profile",
         "data": {
-          "p1_enabled": "Profile 1 enabled",
-          "p1_name": "Profile 1 name",
-          "p1_speaker_id": "Profile 1 Speaker ID",
-          "p1_agent": "Profile 1 conversation agent",
-          "p1_tts_engine": "Profile 1 TTS engine",
-          "p1_tts_voice": "Profile 1 TTS voice",
-          "p2_enabled": "Profile 2 enabled",
-          "p2_name": "Profile 2 name",
-          "p2_speaker_id": "Profile 2 Speaker ID",
-          "p2_agent": "Profile 2 conversation agent",
-          "p2_tts_engine": "Profile 2 TTS engine",
-          "p2_tts_voice": "Profile 2 TTS voice",
-          "p3_enabled": "Profile 3 enabled",
-          "p3_name": "Profile 3 name",
-          "p3_speaker_id": "Profile 3 Speaker ID",
-          "p3_agent": "Profile 3 conversation agent",
-          "p3_tts_engine": "Profile 3 TTS engine",
-          "p3_tts_voice": "Profile 3 TTS voice",
-          "p4_enabled": "Profile 4 enabled",
-          "p4_name": "Profile 4 name",
-          "p4_speaker_id": "Profile 4 Speaker ID",
-          "p4_agent": "Profile 4 conversation agent",
-          "p4_tts_engine": "Profile 4 TTS engine",
-          "p4_tts_voice": "Profile 4 TTS voice",
-          "p5_enabled": "Profile 5 enabled",
-          "p5_name": "Profile 5 name",
-          "p5_speaker_id": "Profile 5 Speaker ID",
-          "p5_agent": "Profile 5 conversation agent",
-          "p5_tts_engine": "Profile 5 TTS engine",
-          "p5_tts_voice": "Profile 5 TTS voice",
-          "default_enabled": "Default enabled",
-          "default_name": "Default name",
-          "default_speaker_id": "Default Speaker ID",
-          "default_agent": "Default conversation agent",
-          "default_tts_engine": "Default TTS engine",
-          "default_tts_voice": "Default TTS voice"
+          "profile": "Profile"
+        }
+      },
+      "profile_action": {
+        "title": "Profile actions",
+        "menu_options": {
+          "edit_profile": "Edit / enable profile",
+          "delete_profile": "Disable profile",
+          "inherit_profile": "Restore shared profile"
+        }
+      },
+      "add_profile": {
+        "title": "Add profile"
+      },
+      "edit_profile": {
+        "title": "Edit profile",
+        "description": "Select a speaker, agent, TTS engine and matching voice. Manual IDs take priority over dropdowns. An empty agent or engine may inherit its fallback.",
+        "data": {
+          "speaker_id": "Speaker ID",
+          "name": "Profile name",
+          "agent": "Conversation agent",
+          "tts_engine": "TTS engine",
+          "tts_voice_choice": "TTS voice (voices show their engine)",
+          "speaker_id_manual": "Manual Speaker ID (optional)",
+          "tts_voice_manual": "Manual TTS voice ID (optional)"
+        },
+        "data_description": {
+          "speaker_id_manual": "Use only if the speaker is not listed. Overrides the dropdown.",
+          "tts_voice_manual": "Use only if the voice is not listed. Overrides the dropdown."
+        }
+      },
+      "delete_profile": {
+        "title": "Disable profile",
+        "description": "The profile will be disabled; its values remain saved.",
+        "data": {
+          "confirm": "Confirm disabling"
         }
       },
       "satellite_profiles": {
-        "title": "Per-satellite voice profiles",
-        "description": "Select a voice satellite to configure its own profile mapping. This option is available only when Separate profiles for each satellite is selected.",
+        "title": "Per-satellite profiles",
+        "description": "Select the voice satellite whose profiles you want to manage.",
         "data": {
           "satellite_entity": "Voice satellite"
         }
       },
-      "satellite_profile_values": {
-        "title": "Satellite-specific profiles",
-        "description": "Configure profiles for satellite {satellite}. Set the conversation agent, TTS engine and TTS voice together on this screen.",
+      "inherit_profile": {
+        "title": "Restore shared profile",
+        "description": "Remove only this local override. Shared settings are not changed.",
         "data": {
-          "p1_enabled": "Profile 1 enabled",
-          "p1_name": "Profile 1 name",
-          "p1_speaker_id": "Profile 1 Speaker ID",
-          "p1_agent": "Profile 1 conversation agent",
-          "p1_tts_engine": "Profile 1 TTS engine",
-          "p1_tts_voice": "Profile 1 TTS voice",
-          "p2_enabled": "Profile 2 enabled",
-          "p2_name": "Profile 2 name",
-          "p2_speaker_id": "Profile 2 Speaker ID",
-          "p2_agent": "Profile 2 conversation agent",
-          "p2_tts_engine": "Profile 2 TTS engine",
-          "p2_tts_voice": "Profile 2 TTS voice",
-          "p3_enabled": "Profile 3 enabled",
-          "p3_name": "Profile 3 name",
-          "p3_speaker_id": "Profile 3 Speaker ID",
-          "p3_agent": "Profile 3 conversation agent",
-          "p3_tts_engine": "Profile 3 TTS engine",
-          "p3_tts_voice": "Profile 3 TTS voice",
-          "p4_enabled": "Profile 4 enabled",
-          "p4_name": "Profile 4 name",
-          "p4_speaker_id": "Profile 4 Speaker ID",
-          "p4_agent": "Profile 4 conversation agent",
-          "p4_tts_engine": "Profile 4 TTS engine",
-          "p4_tts_voice": "Profile 4 TTS voice",
-          "p5_enabled": "Profile 5 enabled",
-          "p5_name": "Profile 5 name",
-          "p5_speaker_id": "Profile 5 Speaker ID",
-          "p5_agent": "Profile 5 conversation agent",
-          "p5_tts_engine": "Profile 5 TTS engine",
-          "p5_tts_voice": "Profile 5 TTS voice",
-          "default_enabled": "Default enabled",
-          "default_name": "Default name",
-          "default_speaker_id": "Default Speaker ID",
-          "default_agent": "Default conversation agent",
-          "default_tts_engine": "Default TTS engine",
-          "default_tts_voice": "Default TTS voice"
+          "confirm": "Confirm reset"
         }
       }
+    },
+    "error": {
+      "invalid_profile": "Invalid profile configuration. Check that the selected voice belongs to the selected TTS engine.",
+      "no_profile_slots": "All five profile slots are already in use.",
+      "confirmation_required": "Tick the confirmation box to delete the profile.",
+      "speaker_required": "Enter a Speaker ID.",
+      "agent_required": "Select a conversation agent.",
+      "engine_required": "Select a TTS engine.",
+      "router_not_allowed": "The router cannot route to itself.",
+      "voice_engine_mismatch": "Select a voice belonging to the selected TTS engine.",
+      "duplicate_speaker": "This Speaker ID is already used by another active profile.",
+      "inherited_voice_mismatch": "Select a voice when changing the engine; otherwise a voice from a different engine would be inherited."
+    },
+    "abort": {
+      "no_profile_slots": "All five profile slots are already in use.",
+      "default_required": "The default profile cannot be disabled.",
+      "satellite_required": "This action is only available for a satellite."
     }
   }
 }

@@ -1,15 +1,22 @@
 from __future__ import annotations
 
+import logging
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN
 
 PLATFORMS = ["conversation", "tts"]
+_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    _LOGGER.debug("SID-DIAG setup: mode=%r shared_slots=%s satellite_overrides=%s",
+                    entry.options.get("mode", "shared"), sorted(entry.options.get("profiles", {})),
+                    sorted(entry.options.get("satellite_overrides", {})))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    _LOGGER.debug("SID-DIAG setup complete")
     return True
 
 

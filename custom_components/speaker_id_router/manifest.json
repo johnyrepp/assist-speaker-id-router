@@ -1,8 +1,7 @@
-
 {
   "domain": "speaker_id_router",
   "name": "Assist Speaker ID Router",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "documentation": "https://github.com/johnyrepp/assist-speaker-id-router",
   "issue_tracker": "https://github.com/johnyrepp/assist-speaker-id-router/issues",
   "codeowners": [

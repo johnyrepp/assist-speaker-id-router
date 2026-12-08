@@ -50,9 +50,9 @@ Po instalaci integrace:
 1. Otevřete **Nastavení → Zařízení a služby**.
 2. Vyberte **Přidat integraci**.
 3. Vyhledejte **Assist Speaker ID Router**.
-4. Projděte konfiguračním průvodcem.
+4. V konfiguračním průvodci nastavte povinného výchozího agenta a TTS engine.
 5. Vyberte, zda mají být profily společné pro všechny satelity, nebo nastavené samostatně pro jednotlivé satelity.
-6. Nejprve nakonfigurujte výchozí profil.
+6. Otevřete **Konfigurovat → Shared voice profiles** pro správu profilů.
 7. Aktivujte a nastavte potřebné profily mluvčích.
 8. U každého aktivního profilu vyberte identitu mluvčího, konverzačního asistenta, TTS engine a TTS hlas.
 9. Uložte konfiguraci.
@@ -68,7 +68,7 @@ Všechny tři položky nastavte záměrně:
 - **TTS engine:** hlasová služba, která se má použít pro výchozí profil.
 - **TTS hlas:** hlas, který se má s vybraným enginem používat.
 
-Výchozí profil by měl vždy odkazovat na platného konverzačního asistenta a funkční TTS konfiguraci. Zajistí tak předvídatelné chování i v případě, kdy se nepodaří mluvčího rozpoznat.
+Výchozí profil nelze deaktivovat a musí odkazovat na platného konverzačního asistenta a funkční TTS konfiguraci. Zajistí tak předvídatelné chování i v případě, kdy se nepodaří mluvčího rozpoznat.
 
 ### Ukázka nastavení výchozího asistenta
 
@@ -86,7 +86,7 @@ Následující obrázky ukazují konfiguraci výchozího profilu asistenta:
        width="800">
 </p>
 
-> **Poznámka ke konfiguraci:** Současný konfigurační průvodce ukládá jednotlivá nastavení profilu v samostatných krocích. Po potvrzení jednoho nastavení se můžeš muset vrátit do konfigurace integrace a znovu ji otevřít, abys mohl nastavit další položku. Takto pokračuj, dokud nebude výchozí profil kompletně nakonfigurovaný.
+> **Poznámka ke konfiguraci:** Všechna pole jednoho profilu lze upravit a uložit současně. Obrázky výše zachycují starší editor. Vyberte hlas označený příslušným enginem nebo zadejte přesné ID ručně. Deaktivované profily lze znovu aktivovat; u satelitu lze obnovit sdílený profil.
 
 ### Profily mluvčích
 
@@ -204,11 +204,12 @@ HA MCP Assist je volitelný.
 - Zkontrolujte, zda je zvolen společný režim, nebo režim samostatných profilů pro satelity.
 - V režimu samostatných profilů zkontrolujte přiřazení pro satelit, který požadavek zpracovává.
 
-### Konfigurace profilu vyžaduje opětovné otevření
+### Profil stále používá výchozího asistenta
 
-- Současný konfigurační průvodce ukládá jednotlivá nastavení profilu samostatně.
-- Potvrďte aktuální nastavení, vraťte se do konfigurace integrace a znovu ji otevřete pro nastavení další položky.
-- Postup opakujte, dokud nebudou nakonfigurovány všechny požadované položky.
+- Zkontrolujte skutečné Speaker ID, nikoli pouze zobrazovaný název profilu.
+- V režimu satelitů ověřte, zda není místní profil deaktivovaný nebo nepřepisuje sdílený profil.
+- Akce **Obnovit sdílený profil** odstraní pouze místní nastavení.
+- Verze 0.2.11 zachovává směrování a formát dat z 0.2.10. Pokud ve stávající konfiguraci chybí výchozí agent nebo TTS engine, nejprve se otevře editor výchozího profilu. Regresní testy spustíte příkazem `python check_router_regression.py`.
 
 ## Soukromí a zabezpečení
 

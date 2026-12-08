@@ -1,6 +1,6 @@
-# Assist Speaker ID Router 0.2.10
+# Assist Speaker ID Router 0.2.11
 
-Experimental Home Assistant custom integration for per-speaker conversation agents and TTS voices.
+Home Assistant custom integration for per-speaker conversation agents and TTS voices.
 
 ## Entities
 
@@ -18,6 +18,8 @@ The integration supports five user profiles (`p1`–`p5`) plus a required defaul
 - Conversation agent entity
 - TTS engine entity
 - Optional TTS voice
+
+Initial setup requires a default conversation agent and TTS engine. An existing incomplete default profile is shown first when opening Configure. The default profile cannot be disabled.
 
 The profile editor displays the conversation agent, TTS engine and TTS voice together on one screen. Voice choices are collected from the currently available TTS entities and labelled with their provider. Home Assistant's standard config-flow form cannot dynamically filter the voice dropdown immediately when another field changes, so choose a voice belonging to the selected provider.
 
@@ -43,9 +45,9 @@ You can switch modes at any time. Existing overrides are retained when switching
 - A private-use-free, zero-width Unicode marker carries the selected profile and satellite key through Home Assistant's non-streaming response-to-TTS hand-off. The TTS proxy removes it before sending text to the provider. It may remain invisibly in the outer Assist transcript.
 - Streaming is intentionally disabled for the Router entities. This is necessary because the response marker must be present before the TTS engine receives the complete text.
 - The TTS proxy delegates to the selected engine's internal audio method and applies its default options plus the configured `voice` option. Provider-specific options beyond `voice` use the selected engine's defaults.
-- This release has been syntax-checked and exercised with mocked TTS/conversation entities. It has not been installed in a live Home Assistant instance; validate the first run in logs before relying on it.
+- This release has been syntax-checked and exercised with mocked TTS/conversation entities. The preceding beta was user-tested on Home Assistant. The final default-profile validation and DEBUG logging have been checked with 17 offline regression tests; verify these changes on your own Home Assistant.
 
 
 ### Automatic speaker selection
 
-When Assist Speaker ID is installed and loaded, the profile form reads enrolled speakers through the public `speaker_id.list_speakers` Home Assistant service. Select the speaker by its displayed name; the integration stores its speaker ID. If the service is unavailable, manual ID entry remains as a fallback. Reopen the profile form to refresh the list after enrolling a new speaker.
+When Assist Speaker ID is installed and loaded, the profile form reads enrolled speakers through the public `speaker_id.list_speakers` Home Assistant service. Select the speaker by its displayed name; the integration stores its speaker ID. Manual ID entry is also available even when the service is available. Reopen the profile form to refresh the list after enrolling a new speaker.

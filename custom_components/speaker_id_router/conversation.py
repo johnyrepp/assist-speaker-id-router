@@ -111,6 +111,10 @@ class SpeakerIDRouterEntity(conversation.ConversationEntity):
     async def async_process(
         self, user_input: conversation.ConversationInput
     ) -> conversation.ConversationResult:
+        _LOGGER.debug(
+            "SID-DIAG conversation entered: router=%s satellite=%r device=%r",
+            self.entity_id, user_input.satellite_id, user_input.device_id,
+        )
         speaker_id = None
         try:
             from custom_components.speaker_id.api import get_speaker
@@ -118,6 +122,8 @@ class SpeakerIDRouterEntity(conversation.ConversationEntity):
             speaker = get_speaker(self.hass)
             if speaker is not None:
                 speaker_id = getattr(speaker, "speaker", None)
+            _LOGGER.debug("SID-DIAG speaker lookup: result_present=%s speaker_id=%r",
+                            speaker is not None, speaker_id)
         except Exception:
             _LOGGER.exception("Assist Speaker ID lookup failed; using fallback profile")
 
@@ -133,6 +139,14 @@ class SpeakerIDRouterEntity(conversation.ConversationEntity):
         profiles, satellite_key = _profiles_for_request(
             self.hass, self.entry, user_input, satellite_key
         )
+        _LOGGER.debug(
+            "SID-DIAG effective profiles: mode=%r satellite=%r profiles=%r",
+            self.entry.options.get(CONF_MODE, "shared"), satellite_key,
+            {key: {"enabled": profile.get("enabled", True),
+                   "speaker_id": profile.get("speaker_id"),
+                   "agent": profile.get("agent")}
+             for key, profile in profiles.items()},
+        )
         selected_key = DEFAULT_PROFILE
         if speaker_id:
             normalized_speaker = str(speaker_id).strip().casefold()
@@ -146,6 +160,14 @@ class SpeakerIDRouterEntity(conversation.ConversationEntity):
         default_profile = profiles.get(DEFAULT_PROFILE) or {}
         profile = profiles.get(selected_key) or default_profile
         target_agent = profile.get("agent") or default_profile.get("agent")
+        _LOGGER.debug(
+            "SID-DIAG selected: speaker_id=%r profile=%s configured_agent=%r target_agent=%r reason=%s",
+            speaker_id, selected_key, profile.get("agent"), target_agent,
+            ("no speaker in current run" if not speaker_id else
+             "no enabled matching profile" if selected_key == DEFAULT_PROFILE else
+             "matched speaker; agent fallback" if not profile.get("agent") else
+             "matched speaker"),
+        )
         if not target_agent or target_agent == self.entity_id:
             response = intent.IntentResponse(language=user_input.language)
             response.async_set_error(
@@ -175,6 +197,7 @@ class SpeakerIDRouterEntity(conversation.ConversationEntity):
                 satellite_id=user_input.satellite_id,
                 extra_system_prompt=user_input.extra_system_prompt,
             )
+            _LOGGER.debug("SID-DIAG agent returned: target=%r profile=%s", target_agent, selected_key)
             # The marker is invisible in the chat transcript and is stripped by
             # the paired TTS entity before any provider receives the text.
             marker = encode_marker(selected_key, satellite_key)

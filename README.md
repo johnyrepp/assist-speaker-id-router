@@ -50,9 +50,9 @@ After installing the integration:
 1. Open **Settings → Devices & services**.
 2. Select **Add integration**.
 3. Search for **Assist Speaker ID Router**.
-4. Complete the configuration flow.
+4. Complete the configuration flow by setting the required default conversation agent and TTS engine.
 5. Choose whether profiles should be shared across all satellites or configured separately for individual satellites.
-6. Configure the default profile first.
+6. Open **Configure → Shared voice profiles** to manage profiles.
 7. Enable and configure the speaker profiles you need.
 8. For each active profile, select the speaker identity, conversation agent, TTS engine and TTS voice.
 9. Save the configuration.
@@ -68,7 +68,7 @@ Configure all three settings deliberately:
 - **TTS engine:** the speech service to use for the default profile.
 - **TTS voice:** the voice to use with that engine.
 
-The default profile should always point to a valid conversation agent and a working TTS configuration. This ensures predictable behavior when speaker recognition cannot identify a person.
+The default profile cannot be disabled and must point to a valid conversation agent and a working TTS configuration. This ensures predictable behavior when speaker recognition cannot identify a person.
 
 ### Configuring the default assistant profile
 
@@ -86,7 +86,7 @@ The following screenshots show the default assistant profile configuration:
        width="800">
 </p>
 
-> **Configuration note:** The current configuration flow saves individual profile settings in separate steps. After confirming one setting, you may need to return to the integration configuration and open it again to configure the next setting. Repeat this until the default profile is fully configured.
+> **Configuration note:** All fields of a profile are edited together and saved once. The screenshots above show the older editor. Choose a voice labelled with the selected engine, or enter its exact ID manually. Disabled profiles can be edited and re-enabled; satellite overrides can be reset to the shared profile.
 
 ### Speaker profiles
 
@@ -204,11 +204,12 @@ HA MCP Assist is optional.
 - Check whether shared or satellite-specific configuration is selected.
 - In satellite-specific mode, review the profile assignments for the satellite handling the request.
 
-### Profile settings require reopening the configuration
+### A profile keeps using the default assistant
 
-- This is how the current configuration flow handles individual profile settings.
-- Confirm the current setting, return to the integration configuration and open it again to configure the next item.
-- Repeat until all required settings have been configured.
+- Check the exact Speaker ID, not only the profile display name.
+- In satellite mode, check whether a local profile is disabled or overrides the shared profile.
+- Use **Restore shared profile** to remove only that satellite override.
+- Version 0.2.11 preserves the routing behavior and storage format of 0.2.10. Existing configurations missing a default agent or TTS engine open the default-profile editor first. Run `python check_router_regression.py` for offline regression checks.
 
 ## Privacy and security
 

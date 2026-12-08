@@ -3,118 +3,126 @@
     "step": {
       "user": {
         "title": "Assist Speaker ID Router",
-        "description": "Routes conversation agents and TTS voices based on Assist Speaker ID. Configure profiles in the integration options."
+        "description": "Nejdříve nastavte povinný výchozí profil. Další profily přidáte v možnostech integrace.",
+        "data": {
+          "name": "Název profilu",
+          "agent": "Konverzační agent",
+          "tts_engine": "TTS engine",
+          "tts_voice_choice": "TTS hlas (u každého je uveden engine)",
+          "tts_voice_manual": "Ruční ID hlasu (volitelné)"
+        },
+        "data_description": {
+          "tts_voice_manual": "Vyplňte pouze pokud hlas není v nabídce. Ruční hodnota má přednost."
+        }
       }
+    },
+    "error": {
+      "agent_required": "Vyberte konverzačního agenta.",
+      "engine_required": "Vyberte TTS engine.",
+      "router_not_allowed": "Router nemůže směrovat sám na sebe.",
+      "voice_engine_mismatch": "Vyberte hlas patřící ke zvolenému TTS enginu."
+    },
+    "abort": {
+      "already_configured": "Integrace je již nastavena."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Assist Speaker ID Router settings",
+        "title": "Nastavení Assist Speaker ID Router",
         "menu_options": {
-          "mode": "Satellite mode",
-          "global_profiles": "Shared voice profiles",
-          "satellite_profiles": "Per-satellite voice profiles"
+          "mode": "Režim satelitů",
+          "global_profiles": "Sdílené hlasové profily",
+          "satellite_profiles": "Profily jednotlivých satelitů"
         }
       },
       "mode": {
-        "title": "Satellite assignment mode",
-        "description": "Choose whether all satellites share the same profiles or each satellite has its own profile set.",
+        "title": "Režim přiřazení satelitů",
+        "description": "Zvolte, zda budou všechny satelity sdílet stejné profily, nebo bude mít každý vlastní.",
         "data": {
-          "mode": "Profile assignment mode"
+          "mode": "Režim profilů"
         }
       },
-      "global_profiles": {
-        "title": "Shared voice profiles",
-        "description": "Configure up to five speakers and a default profile. For every enabled profile, set the conversation agent, TTS engine and TTS voice together on this screen.",
+      "profile_overview": {
+        "title": "Hlasové profily",
+        "description": "Přidejte profil nebo vyberte existující profil, včetně deaktivovaných. U satelitu lze obnovit sdílený profil.",
+        "menu_options": {
+          "select_profile": "Upravit nebo deaktivovat profil",
+          "add_profile": "Přidat profil"
+        }
+      },
+      "select_profile": {
+        "title": "Výběr profilu",
         "data": {
-          "p1_enabled": "Profile 1 enabled",
-          "p1_name": "Profile 1 name",
-          "p1_speaker_id": "Profile 1 Speaker ID",
-          "p1_agent": "Profile 1 conversation agent",
-          "p1_tts_engine": "Profile 1 TTS engine",
-          "p1_tts_voice": "Profile 1 TTS voice",
-          "p2_enabled": "Profile 2 enabled",
-          "p2_name": "Profile 2 name",
-          "p2_speaker_id": "Profile 2 Speaker ID",
-          "p2_agent": "Profile 2 conversation agent",
-          "p2_tts_engine": "Profile 2 TTS engine",
-          "p2_tts_voice": "Profile 2 TTS voice",
-          "p3_enabled": "Profile 3 enabled",
-          "p3_name": "Profile 3 name",
-          "p3_speaker_id": "Profile 3 Speaker ID",
-          "p3_agent": "Profile 3 conversation agent",
-          "p3_tts_engine": "Profile 3 TTS engine",
-          "p3_tts_voice": "Profile 3 TTS voice",
-          "p4_enabled": "Profile 4 enabled",
-          "p4_name": "Profile 4 name",
-          "p4_speaker_id": "Profile 4 Speaker ID",
-          "p4_agent": "Profile 4 conversation agent",
-          "p4_tts_engine": "Profile 4 TTS engine",
-          "p4_tts_voice": "Profile 4 TTS voice",
-          "p5_enabled": "Profile 5 enabled",
-          "p5_name": "Profile 5 name",
-          "p5_speaker_id": "Profile 5 Speaker ID",
-          "p5_agent": "Profile 5 conversation agent",
-          "p5_tts_engine": "Profile 5 TTS engine",
-          "p5_tts_voice": "Profile 5 TTS voice",
-          "default_enabled": "Default enabled",
-          "default_name": "Default name",
-          "default_speaker_id": "Default Speaker ID",
-          "default_agent": "Default conversation agent",
-          "default_tts_engine": "Default TTS engine",
-          "default_tts_voice": "Default TTS voice"
+          "profile": "Profil"
+        }
+      },
+      "profile_action": {
+        "title": "Akce s profilem",
+        "menu_options": {
+          "edit_profile": "Upravit / aktivovat profil",
+          "delete_profile": "Deaktivovat profil",
+          "inherit_profile": "Obnovit sdílený profil"
+        }
+      },
+      "add_profile": {
+        "title": "Přidat profil"
+      },
+      "edit_profile": {
+        "title": "Upravit profil",
+        "description": "Vyberte mluvčího, agenta, TTS engine a jeho hlas. Ruční ID má přednost před výběrem. Prázdné pole agenta nebo enginu může zdědit výchozí hodnotu.",
+        "data": {
+          "speaker_id": "Speaker ID",
+          "name": "Název profilu",
+          "agent": "Konverzační agent",
+          "tts_engine": "TTS engine",
+          "tts_voice_choice": "TTS hlas (u každého je uveden engine)",
+          "speaker_id_manual": "Ruční Speaker ID (volitelné)",
+          "tts_voice_manual": "Ruční ID hlasu (volitelné)"
+        },
+        "data_description": {
+          "speaker_id_manual": "Vyplňte pouze pokud mluvčí není v nabídce. Ruční hodnota má přednost.",
+          "tts_voice_manual": "Vyplňte pouze pokud hlas není v nabídce. Ruční hodnota má přednost."
+        }
+      },
+      "delete_profile": {
+        "title": "Deaktivovat profil",
+        "description": "Profil bude deaktivován, jeho hodnoty zůstanou uložené.",
+        "data": {
+          "confirm": "Potvrdit deaktivaci"
         }
       },
       "satellite_profiles": {
-        "title": "Per-satellite voice profiles",
-        "description": "Select a voice satellite to configure its own profile mapping. This option is available only when Separate profiles for each satellite is selected.",
+        "title": "Profily jednotlivých satelitů",
+        "description": "Vyberte hlasový satelit, jehož profily chcete spravovat.",
         "data": {
-          "satellite_entity": "Voice satellite"
+          "satellite_entity": "Hlasový satelit"
         }
       },
-      "satellite_profile_values": {
-        "title": "Satellite-specific profiles",
-        "description": "Configure profiles for satellite {satellite}. Set the conversation agent, TTS engine and TTS voice together on this screen.",
+      "inherit_profile": {
+        "title": "Obnovit sdílený profil",
+        "description": "Odstraní místní nastavení pouze tohoto profilu. Sdílený profil zůstane beze změny.",
         "data": {
-          "p1_enabled": "Profile 1 enabled",
-          "p1_name": "Profile 1 name",
-          "p1_speaker_id": "Profile 1 Speaker ID",
-          "p1_agent": "Profile 1 conversation agent",
-          "p1_tts_engine": "Profile 1 TTS engine",
-          "p1_tts_voice": "Profile 1 TTS voice",
-          "p2_enabled": "Profile 2 enabled",
-          "p2_name": "Profile 2 name",
-          "p2_speaker_id": "Profile 2 Speaker ID",
-          "p2_agent": "Profile 2 conversation agent",
-          "p2_tts_engine": "Profile 2 TTS engine",
-          "p2_tts_voice": "Profile 2 TTS voice",
-          "p3_enabled": "Profile 3 enabled",
-          "p3_name": "Profile 3 name",
-          "p3_speaker_id": "Profile 3 Speaker ID",
-          "p3_agent": "Profile 3 conversation agent",
-          "p3_tts_engine": "Profile 3 TTS engine",
-          "p3_tts_voice": "Profile 3 TTS voice",
-          "p4_enabled": "Profile 4 enabled",
-          "p4_name": "Profile 4 name",
-          "p4_speaker_id": "Profile 4 Speaker ID",
-          "p4_agent": "Profile 4 conversation agent",
-          "p4_tts_engine": "Profile 4 TTS engine",
-          "p4_tts_voice": "Profile 4 TTS voice",
-          "p5_enabled": "Profile 5 enabled",
-          "p5_name": "Profile 5 name",
-          "p5_speaker_id": "Profile 5 Speaker ID",
-          "p5_agent": "Profile 5 conversation agent",
-          "p5_tts_engine": "Profile 5 TTS engine",
-          "p5_tts_voice": "Profile 5 TTS voice",
-          "default_enabled": "Default enabled",
-          "default_name": "Default name",
-          "default_speaker_id": "Default Speaker ID",
-          "default_agent": "Default conversation agent",
-          "default_tts_engine": "Default TTS engine",
-          "default_tts_voice": "Default TTS voice"
+          "confirm": "Potvrdit obnovu"
         }
       }
+    },
+    "error": {
+      "invalid_profile": "Neplatné nastavení profilu. Ověřte, že vybraný hlas patří ke zvolenému TTS enginu.",
+      "no_profile_slots": "Všech pět slotů profilů je již obsazeno.",
+      "confirmation_required": "Pro odstranění profilu zaškrtněte potvrzení.",
+      "speaker_required": "Zadejte Speaker ID.",
+      "agent_required": "Vyberte konverzačního agenta.",
+      "engine_required": "Vyberte TTS engine.",
+      "router_not_allowed": "Router nemůže směrovat sám na sebe.",
+      "voice_engine_mismatch": "Vyberte hlas patřící ke zvolenému TTS enginu.",
+      "duplicate_speaker": "Toto Speaker ID již používá jiný aktivní profil.",
+      "inherited_voice_mismatch": "Při změně enginu vyberte také hlas, jinak by se zdědil hlas jiného enginu."
+    },
+    "abort": {
+      "no_profile_slots": "Všech pět slotů profilů je již obsazeno.",
+      "default_required": "Výchozí profil nelze deaktivovat.",
+      "satellite_required": "Tato akce je pouze pro satelit."
     }
   }
 }

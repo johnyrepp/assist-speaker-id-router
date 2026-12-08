@@ -105,6 +105,8 @@ class SpeakerIDRouterTTSEntity(tts.TextToSpeechEntity):
         self, message: str, language: str, options: dict[str, Any]
     ) -> tts.TtsAudioType:
         profile_key, satellite_key, clean_message = extract_marker(message)
+        _LOGGER.debug("SID-DIAG TTS entered: router=%s marker_profile=%r satellite=%r",
+                        self.entity_id, profile_key, satellite_key)
         if not profile_key:
             _LOGGER.warning(
                 "TTS request arrived without Speaker ID Router marker; using default profile. "
@@ -136,6 +138,8 @@ class SpeakerIDRouterTTSEntity(tts.TextToSpeechEntity):
         voice = profile.get("tts_voice")
         if not voice and engine_id == default_profile.get("tts_engine"):
             voice = default_profile.get("tts_voice")
+        _LOGGER.debug("SID-DIAG TTS selected: profile=%s engine=%r voice=%r",
+                        profile_key, engine_id, voice)
         supported_options = getattr(engine, "supported_options", None) or []
         if voice and "voice" in supported_options:
             engine_options["voice"] = voice
