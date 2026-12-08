@@ -43,23 +43,13 @@ Pro směrování konverzace a hlasového výstupu podle mluvčího nastavte hlas
 
 > **Důležité:** Pouhé nastavení Assist Speaker ID Router jako konverzačního asistenta nestačí pro směrování TTS podle mluvčího. Router musí být vybraný také jako TTS engine hlasového pipeline. Pokud zde vyberete přímo jinou TTS integraci, hlasový výstup zpracuje tato integrace místo Routeru.
 
-### Doporučené nastavení výchozího profilu
-
-Výchozí profil se použije v případě, že je mluvčí neznámý nebo pro rozpoznanou identitu neexistuje odpovídající nakonfigurovaný profil.
-
-Všechny tři položky nastavte záměrně:
-
-- **Konverzační asistent:** asistent, který má odpovídat při nerozpoznaném mluvčím nebo osobě bez vlastního profilu.
-- **TTS engine:** hlasová služba, která se má použít pro výchozí profil.
-- **TTS hlas:** hlas, který se má s vybraným enginem používat.
-
-Výchozí profil by měl vždy odkazovat na platného konverzačního asistenta a funkční TTS konfiguraci. Zajistí tak předvídatelné chování i v případě, kdy se nepodaří mluvčího rozpoznat.
-
 ### Ukázka doporučeného nastavení hlasového pipeline
 
-\<!-- Sem vložte fotografii:      docs/images/voice-pipeline-example.png -->
-
-*Fotografie doporučeného nastavení hlasového pipeline Home Assistantu bude doplněna.*
+<p align="center">
+  <img src="docs/images/voice-pipeline-example.png"
+       alt="Doporučené nastavení hlasového pipeline Home Assistantu"
+       width="800">
+</p>
 
 ## Konfigurace
 
@@ -75,6 +65,36 @@ Po instalaci integrace:
 8. U každého aktivního profilu vyberte identitu mluvčího, konverzačního asistenta, TTS engine a TTS hlas.
 9. Uložte konfiguraci.
 10. Nastavte Assist Speaker ID Router v hlasovém pipeline podle předchozí kapitoly.
+
+### Doporučené nastavení výchozího profilu
+
+Výchozí profil se použije v případě, že je mluvčí neznámý nebo pro rozpoznanou identitu neexistuje odpovídající nakonfigurovaný profil.
+
+Všechny tři položky nastavte záměrně:
+
+- **Konverzační asistent:** asistent, který má odpovídat při nerozpoznaném mluvčím nebo osobě bez vlastního profilu.
+- **TTS engine:** hlasová služba, která se má použít pro výchozí profil.
+- **TTS hlas:** hlas, který se má s vybraným enginem používat.
+
+Výchozí profil by měl vždy odkazovat na platného konverzačního asistenta a funkční TTS konfiguraci. Zajistí tak předvídatelné chování i v případě, kdy se nepodaří mluvčího rozpoznat.
+
+### Ukázka nastavení výchozího asistenta
+
+Následující obrázky ukazují konfiguraci výchozího profilu asistenta:
+
+<p align="center">
+  <img src="docs/images/default_assist.png"
+       alt="Nastavení výchozího profilu asistenta"
+       width="800">
+</p>
+
+<p align="center">
+  <img src="docs/images/default_assist1.png"
+       alt="Nastavení výchozího profilu asistenta – další nastavení"
+       width="800">
+</p>
+
+> **Poznámka ke konfiguraci:** Současný konfigurační průvodce ukládá jednotlivá nastavení profilu v samostatných krocích. Po potvrzení jednoho nastavení se můžeš muset vrátit do konfigurace integrace a znovu ji otevřít, abys mohl nastavit další položku. Takto pokračuj, dokud nebude výchozí profil kompletně nakonfigurovaný.
 
 ### Profily mluvčích
 
@@ -101,7 +121,7 @@ Assist Speaker ID Router spolupracuje s kompatibilními konverzačními asistent
 
 [HA MCP Assist](https://github.com/Moballo-LLC/ha-mcp-assist) je samostatná konverzační integrace Home Assistantu, která zpřístupňuje možnosti Home Assistantu AI modelům prostřednictvím **Model Context Protocol (MCP)**.
 
-Místo toho, aby se do každého promptu posílaly všechny zpřístupněné entity a jejich stavy, může MCP Assist podle potřeby dynamicky vyhledávat relevantní oblasti, zařízení a entity. Díky tomu jsou prompty menší a lépe se pracuje i s rozsáhlejší instalací Home Assistantu.
+Místo toho, aby se do každého promptu posílaly všechny zpřístupněné entity a jejich stavy, může MCP Assist podle potřeby dynamicky vyhledávat relevantní oblasti, zařízení a entity. Díky tomu jsou prompty menší a lépe se pracuje i s rozsáhlou instalací Home Assistantu.
 
 Podle zapnutých nástrojů a konfigurace umí HA MCP Assist například:
 
@@ -155,23 +175,16 @@ HA MCP Assist je volitelný.
 ## Instalace přes HACS
 
 1. Otevřete HACS.
-
 2. Otevřete nabídku HACS a vyberte **Custom repositories**.
-
 3. Přidejte tento repozitář:
 
    `https://github.com/johnyrepp/assist-speaker-id-router`
 
 4. Jako kategorii vyberte **Integration**.
-
 5. Přidejte repozitář.
-
 6. Vyhledejte **Assist Speaker ID Router** a nainstalujte jej.
-
 7. Restartujte Home Assistant.
-
 8. Otevřete **Nastavení → Zařízení a služby → Přidat integraci**.
-
 9. Vyhledejte **Assist Speaker ID Router** a dokončete nastavení.
 
 ## Řešení problémů
@@ -198,6 +211,12 @@ HA MCP Assist je volitelný.
 
 - Zkontrolujte, zda je zvolen společný režim, nebo režim samostatných profilů pro satelity.
 - V režimu samostatných profilů zkontrolujte přiřazení pro satelit, který požadavek zpracovává.
+
+### Konfigurace profilu vyžaduje opětovné otevření
+
+- Současný konfigurační průvodce ukládá jednotlivá nastavení profilu samostatně.
+- Potvrďte aktuální nastavení, vraťte se do konfigurace integrace a znovu ji otevřete pro nastavení další položky.
+- Postup opakujte, dokud nebudou nakonfigurovány všechny požadované položky.
 
 ## Soukromí a zabezpečení
 
