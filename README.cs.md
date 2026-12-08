@@ -6,6 +6,18 @@
 
 [English](README.md) | [Česky](README.cs.md)
 
+<!-- ha-marketplace:exclude-start -->
+
+**Rychlá instalace a nastavení:**
+
+[![Otevřít repozitář v Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=johnyrepp&repository=assist-speaker-id-router&category=integration)
+
+[![Přidat integraci do Home Assistantu](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=speaker_id_router)
+
+První tlačítko otevře repozitář v Marketplace. Druhé použijte až po instalaci integrace a restartu Home Assistantu, pokud je vyžadován.
+
+<!-- ha-marketplace:exclude-end -->
+
 **Automatický výběr konverzačního asistenta Home Assistant Assist, TTS enginu a hlasu podle rozpoznaného mluvčího.**
 
 Assist Speaker ID Router je vlastní integrace pro Home Assistant, která doplňuje [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id). Využívá identitu mluvčího z aktuálního hlasového požadavku a podle ní předá konverzaci nastavenému asistentovi a odpověď příslušné službě syntézy řeči. Nenahrazuje rozpoznávání mluvčího ani samotného konverzačního asistenta.

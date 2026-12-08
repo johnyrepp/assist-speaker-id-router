@@ -6,6 +6,18 @@
 
 [English](README.md) | [Česky](README.cs.md)
 
+<!-- ha-marketplace:exclude-start -->
+
+**Quick installation and setup:**
+
+[![Open repository in Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=johnyrepp&repository=assist-speaker-id-router&category=integration)
+
+[![Add integration to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=speaker_id_router)
+
+The first button opens the repository in Marketplace. Use the second after installing the integration and restarting Home Assistant if required.
+
+<!-- ha-marketplace:exclude-end -->
+
 **Automatically select a Home Assistant Assist conversation agent, TTS engine and voice based on who is speaking.**
 
 Assist Speaker ID Router is a custom integration for Home Assistant that complements [Assist Speaker ID](https://github.com/witold-gren/home-assistant-assist-speaker-id). It uses the speaker identity from the current voice request to route the conversation to a configured agent and the response to the appropriate speech synthesis provider. It does not replace speaker recognition or the conversation agent itself.
