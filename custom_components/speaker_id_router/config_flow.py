@@ -212,7 +212,21 @@ class SpeakerIDRouterOptionsFlow(config_entries.OptionsFlowWithReload):
     def _profiles_for_scope(self) -> dict:
         options = self.config_entry.options
         if self._profile_scope == "satellite":
-            return options.get(CONF_SATELLITE_OVERRIDES, {}).get(self._selected_satellite, {})
+            # Present inherited shared profiles alongside satellite overrides.
+            merged = {
+                key: dict(profile)
+                for key, profile in options.get(CONF_PROFILES, {}).items()
+            }
+            for key, override in options.get(CONF_SATELLITE_OVERRIDES, {}).get(
+                self._selected_satellite, {}
+            ).items():
+                profile = dict(merged.get(key, {}))
+                profile.update({
+                    field: value for field, value in override.items()
+                    if value is not None and value != ""
+                })
+                merged[key] = profile
+            return merged
         return options.get(CONF_PROFILES, {})
 
     async def async_step_global_profiles(self, user_input=None):
