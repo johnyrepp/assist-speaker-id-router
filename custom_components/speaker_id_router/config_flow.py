@@ -112,7 +112,9 @@ def _profile_schema(profile: dict, hass, profile_key: str,
         if all(item["value"] != current_value for item in voice_options):
             voice_options.append({"value": current_value, "label": f"{engine} — uložený hlas: {current_voice}"})
     if voice_options:
-        voice_key = vol.Optional("tts_voice_choice")
+        current_value = f"{engine}{VOICE_SEPARATOR}{current_voice}" if engine and current_voice else None
+        voice_key = (vol.Optional("tts_voice_choice", default=current_value)
+                     if current_value else vol.Optional("tts_voice_choice"))
         fields[voice_key] = selector.SelectSelector(selector.SelectSelectorConfig(
             options=voice_options, mode=selector.SelectSelectorMode.DROPDOWN))
     else:
@@ -142,9 +144,16 @@ def _clean_profile_input(user_input: dict, existing: dict, profile_key: str,
             raise vol.Invalid("Vybraný hlas nepatří ke zvolenému TTS enginu. Vyber hlas označený stejným enginem.")
         profile["tts_voice"] = voice_id
     else:
-        profile["tts_voice"] = (user_input.get("tts_voice", profile.get("tts_voice", "")) or "").strip()
+        selected_engine = profile["tts_engine"]
+        previous_engine = existing.get("tts_engine", "")
+        if selected_engine != previous_engine:
+            profile["tts_voice"] = ""
+        else:
+            profile["tts_voice"] = (user_input.get("tts_voice", profile.get("tts_voice", "")) or "").strip()
     if require_default and not profile["agent"]:
         raise vol.Invalid("Default profile requires a conversation agent.")
+    if require_default and not profile["tts_engine"]:
+        raise vol.Invalid("Default profile requires a TTS engine.")
     if require_default:
         profile["enabled"] = True
         profile["speaker_id"] = ""
