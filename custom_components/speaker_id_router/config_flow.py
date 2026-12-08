@@ -15,7 +15,7 @@ from .const import (
 VOICE_SEPARATOR = "::"
 
 
-def _engine_voice_options(hass) -> list[dict[str, str]]:
+async def _engine_voice_options(hass) -> list[dict[str, str]]:
     """Collect Czech voices from all configured TTS engines."""
     choices = {}
     if not hass:
@@ -77,7 +77,7 @@ async def _speaker_options(hass) -> list[dict[str, str]]:
             sorted(choices.items(), key=lambda pair: pair[1].casefold())]
 
 
-def _profile_schema(profile: dict, hass, profile_key: str,
+async def _profile_schema(profile: dict, hass, profile_key: str,
                     speaker_options: list[dict[str, str]],
                     require_default: bool = False) -> vol.Schema:
     """Build the editor for exactly one profile."""
@@ -108,7 +108,7 @@ def _profile_schema(profile: dict, hass, profile_key: str,
                   else vol.Optional("tts_engine", default=engine) if engine else vol.Optional("tts_engine"))
     fields[engine_key] = selector.EntitySelector(selector.EntitySelectorConfig(domain="tts"))
 
-    voice_options = _engine_voice_options(hass)
+    voice_options = await _engine_voice_options(hass)
     current_voice = profile.get("tts_voice", "")
     if current_voice and engine:
         current_value = f"{engine}{VOICE_SEPARATOR}{current_voice}"
@@ -270,7 +270,7 @@ class SpeakerIDRouterOptionsFlow(config_entries.OptionsFlowWithReload):
             except vol.Invalid as err:
                 return self.async_show_form(
                     step_id="edit_profile",
-                    data_schema=_profile_schema(existing, self.hass, key, await _speaker_options(self.hass),
+                    data_schema=await _profile_schema(existing, self.hass, key, await _speaker_options(self.hass),
                                                 require_default=(self._profile_scope == "global" and key == DEFAULT_PROFILE)),
                     errors={"base": "invalid_profile"},
                     description_placeholders={"error": str(err)},
@@ -286,7 +286,7 @@ class SpeakerIDRouterOptionsFlow(config_entries.OptionsFlowWithReload):
             return self.async_create_entry(title="", data=options)
         return self.async_show_form(
             step_id="edit_profile",
-            data_schema=_profile_schema(profiles.get(key, {}), self.hass, key,
+            data_schema=await _profile_schema(profiles.get(key, {}), self.hass, key,
                                          await _speaker_options(self.hass),
                                          require_default=(self._profile_scope == "global" and key == DEFAULT_PROFILE)),
             description_placeholders={"profile": key},
