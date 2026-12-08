@@ -34,7 +34,10 @@ def _engine_voice_options(hass) -> list[dict[str, str]]:
         if getter:
             for language in {"cs-CZ", "cs", getattr(engine, "default_language", "cs-CZ")}:
                 try:
-                    for voice in getter(language) or []:
+                    result = getter(language)
+                    if hasattr(result, "__await__"):
+                        result = await result
+                    for voice in result or []:
                         voices[str(voice.voice_id)] = str(voice.name)
                 except (AttributeError, HomeAssistantError, TypeError):
                     continue
@@ -294,15 +297,26 @@ class SpeakerIDRouterOptionsFlow(config_entries.OptionsFlowWithReload):
         profiles = dict(self._profiles_for_scope())
         key = self._selected_profile_key
         if user_input is not None:
-            profiles.pop(key, None)
+            if not user_input.get("confirm", False):
+                return self.async_show_form(
+                    step_id="delete_profile",
+                    data_schema=vol.Schema({vol.Required("confirm", default=False): selector.BooleanSelector()}),
+                    errors={"confirm": "confirmation_required"},
+                )
             if self._profile_scope == "satellite":
+                # Disable the inherited profile rather than removing its override.
+                profiles[key] = {"enabled": False}
                 overrides = dict(options.get(CONF_SATELLITE_OVERRIDES, {}))
                 overrides[self._selected_satellite] = profiles
                 options[CONF_SATELLITE_OVERRIDES] = overrides
             else:
+                profiles.pop(key, None)
                 options[CONF_PROFILES] = profiles
             return self.async_create_entry(title="", data=options)
-        return self.async_show_form(step_id="delete_profile", data_schema=vol.Schema({}))
+        return self.async_show_form(
+            step_id="delete_profile",
+            data_schema=vol.Schema({vol.Required("confirm", default=False): selector.BooleanSelector()}),
+        )
 
     async def async_step_satellite_profiles(self, user_input=None):
         if user_input is not None:
