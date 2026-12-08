@@ -43,14 +43,6 @@ For speaker-based conversation and TTS routing, configure the Home Assistant voi
 
 > **Important:** Selecting Assist Speaker ID Router only as the conversation agent is not sufficient for speaker-based TTS routing. The Router must also be selected as the pipeline's TTS engine. If another TTS integration is selected directly, that integration handles speech output instead.
 
-### Example of the recommended voice pipeline configuration
-
-<p align="center">
-  <img src="docs/images/voice-pipeline-example.png"
-       alt="Recommended Home Assistant voice pipeline configuration"
-       width="800">
-</p>
-
 ## Configuration
 
 After installing the integration:
