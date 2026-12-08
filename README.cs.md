@@ -43,14 +43,6 @@ Pro směrování konverzace a hlasového výstupu podle mluvčího nastavte hlas
 
 > **Důležité:** Pouhé nastavení Assist Speaker ID Router jako konverzačního asistenta nestačí pro směrování TTS podle mluvčího. Router musí být vybraný také jako TTS engine hlasového pipeline. Pokud zde vyberete přímo jinou TTS integraci, hlasový výstup zpracuje tato integrace místo Routeru.
 
-### Ukázka doporučeného nastavení hlasového pipeline
-
-<p align="center">
-  <img src="docs/images/voice-pipeline-example.png"
-       alt="Doporučené nastavení hlasového pipeline Home Assistantu"
-       width="800">
-</p>
-
 ## Konfigurace
 
 Po instalaci integrace:
