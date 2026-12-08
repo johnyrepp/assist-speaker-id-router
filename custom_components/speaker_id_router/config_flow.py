@@ -69,7 +69,10 @@ async def _speaker_options(hass) -> list[dict[str, str]]:
     for item in items:
         if not isinstance(item, dict):
             continue
-        speaker_id = item.get("id") or item.get("speaker") or item.get("speaker_id")
+        # The runtime API exposes the service speaker key as "speaker".
+        # Prefer it over a database row "id", which may be numeric and cannot
+        # match SpeakerResult.speaker.
+        speaker_id = item.get("speaker") or item.get("speaker_id") or item.get("id")
         if isinstance(speaker_id, str) and speaker_id.strip():
             speaker_id = speaker_id.strip().casefold()
             choices[speaker_id] = str(item.get("name") or speaker_id)
@@ -168,6 +171,20 @@ def _available_profile_key(profiles: dict) -> str | None:
         if not profiles.get(key, {}).get("enabled", False):
             return key
     return None
+
+
+def _satellite_profile_override(profile: dict, shared_profile: dict) -> dict:
+    """Store only values that differ from the shared profile."""
+    if profile.get("enabled") is False:
+        return {"enabled": False}
+    override = {}
+    for field, value in profile.items():
+        if field == "enabled":
+            if value is not shared_profile.get(field, True):
+                override[field] = value
+        elif value != shared_profile.get(field):
+            override[field] = value
+    return override
 
 
 class SpeakerIDRouterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -298,7 +315,10 @@ class SpeakerIDRouterOptionsFlow(config_entries.OptionsFlowWithReload):
                 satellite_profiles = dict(
                     overrides.get(self._selected_satellite, {})
                 )
-                satellite_profiles[key] = profile
+                shared_profile = options.get(CONF_PROFILES, {}).get(key, {})
+                satellite_profiles[key] = _satellite_profile_override(
+                    profile, shared_profile
+                )
                 overrides[self._selected_satellite] = satellite_profiles
                 options[CONF_SATELLITE_OVERRIDES] = overrides
             else:
