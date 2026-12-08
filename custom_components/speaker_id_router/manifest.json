@@ -1,7 +1,13 @@
+
 {
   "domain": "speaker_id_router",
   "name": "Assist Speaker ID Router",
   "version": "0.2.10",
+  "documentation": "https://github.com/johnyrepp/assist-speaker-id-router",
+  "issue_tracker": "https://github.com/johnyrepp/assist-speaker-id-router/issues",
+  "codeowners": [
+    "@johnyrepp"
+  ],
   "dependencies": [
     "conversation",
     "tts"
@@ -9,7 +15,6 @@
   "after_dependencies": [
     "speaker_id"
   ],
-  "codeowners": [],
   "config_flow": true,
   "iot_class": "local_push"
 }
