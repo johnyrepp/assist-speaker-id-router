@@ -79,6 +79,9 @@
       "invalid_profile": "Invalid profile configuration. Check that the selected voice belongs to the selected TTS engine.",
       "no_profile_slots": "All five profile slots are already in use.",
       "confirmation_required": "Tick the confirmation box to delete the profile."
+    },
+    "abort": {
+      "no_profile_slots": "All five profile slots are already in use."
     }
   }
 }
