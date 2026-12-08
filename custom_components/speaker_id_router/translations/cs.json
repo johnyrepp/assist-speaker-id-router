@@ -79,6 +79,9 @@
       "invalid_profile": "Neplatné nastavení profilu. Ověřte, že vybraný hlas patří ke zvolenému TTS enginu.",
       "no_profile_slots": "Všech pět slotů profilů je již obsazeno.",
       "confirmation_required": "Pro odstranění profilu zaškrtněte potvrzení."
+    },
+    "abort": {
+      "no_profile_slots": "Všech pět slotů profilů je již obsazeno."
     }
   }
 }
